@@ -17,6 +17,7 @@ options = argparse.Namespace(
     dump=0,
     colinfo=0,
     idxinfo=0,
+    allow_pickle=False,
 )
 
 
@@ -145,6 +146,14 @@ def _get_parser():
         ),
     )
     parser.add_argument(
+        "--allow-pickle",
+        action="store_true",
+        help=(
+            "allow automatic unpickling while reading; use only for files "
+            "from trusted sources"
+        ),
+    )
+    parser.add_argument(
         "src",
         metavar="filename[:nodepath]",
         help="name of the HDF5 file to dump",
@@ -179,9 +188,9 @@ def main():
             nodename = "/"
 
     try:
-        h5file = tb.open_file(filename, "r")
-    except Exception as e:
-        return f"Cannot open input file: {e}"
+        h5file = tb.open_file(filename, "r", allow_pickle=args.allow_pickle)
+    except Exception as exc:
+        return f"Cannot open input file: {exc}"
 
     with h5file:
         # Check whether the specified node is a group or a leaf
