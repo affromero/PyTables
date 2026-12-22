@@ -15,8 +15,8 @@ jobs:
     timeout-minutes: 60
     runs-on: ${{ matrix.os }}
     env:
-      HDF5_VERSION: 2.0.0
-      MACOSX_DEPLOYMENT_TARGET: "11.0"
+      HDF5_VERSION: 1.14.6
+      MACOSX_DEPLOYMENT_TARGET: "10.9"
       CIBW_BUILD: "cp311-*"
       CIBW_TEST_COMMAND: "python -m unittest tables.tests.test_pickle"
     strategy:
